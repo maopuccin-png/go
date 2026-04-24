@@ -299,9 +299,18 @@ textarea:focus { border-color: var(--purification-red); }
 
 #timeline-section h3 {
     font-size: 2rem;
-    margin-bottom: 3rem;
+    margin-bottom: 0.5rem;
     text-align: center;
     letter-spacing: 0.3rem;
+}
+
+.timeline-sub {
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.6;
+    margin-bottom: 3rem;
+    letter-spacing: 0.2rem;
+    font-family: 'Shippori Mincho', serif;
 }
 
 .timeline {
