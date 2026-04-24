@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>業 - GO | 浄化と祝福のWeb3ポータル</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- ナビゲーション（Wallet接続ダミー） -->
+        <nav class="navbar">
+            <div class="brand">
+                <div class="logo">業 - GO</div>
+                <div class="tagline">
+                    <p>業（マイナス）を焼き、徳（プラス）を刻む。全てのカルマを次の一歩へ。</p>
+                    <p>ニックネームでOK！さあ、ブロックチェーン上でキレイにお焚き上げ（Burn）しましょう。</p>
+                    <p>みなさんからの合掌数に応じて、トークンをもらえて、ランクアップします。</p>
+                </div>
+            </div>
+            <button id="connect-wallet" class="btn-wallet">Walletを接続</button>
+        </nav>
+
+        <!-- メインエントリー（スプリットビュー） -->
+        <main id="main-entry" class="split-view">
+            <div class="split-side light" id="side-blessing">
+                <div class="side-content">
+                    <h2>祝福</h2>
+                    <p>いいことを話したい？</p>
+                    <p class="sub-text">徳を積み、黄金のNFTを刻む</p>
+                    <button class="btn-action pulse" data-path="blessing">祝福の道へ</button>
+                </div>
+                <div class="bg-image" style="background-image: url('assets/blessing.png');"></div>
+            </div>
+            
+            <div class="split-side dark" id="side-purification">
+                <div class="side-content">
+                    <h2>浄化</h2>
+                    <p>溜まった泥を吐き出したい？</p>
+                    <p class="sub-text">業を焼き、心を洗う</p>
+                    <p class="ofuse-text">※お布施トークン頂戴します</p>
+                    <button class="btn-action flame" data-path="purification">浄化の道へ</button>
+                </div>
+                <div class="bg-image" style="background-image: url('assets/purification.png');"></div>
+            </div>
+        </main>
+
+        <!-- カルマ・タイムライン -->
+        <section id="timeline-section">
+            <div class="container">
+                <h3>皆の業と徳の巡り</h3>
+                <div id="karma-timeline" class="timeline">
+                    <!-- 投稿がここに動的に追加されます -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ランキングセクション -->
+        <section id="ranking-section">
+            <div class="container">
+                <h3>週間カルマ・ランキング</h3>
+                <div class="ranking-grid">
+                    <div class="ranking-column">
+                        <h4>合掌数ランキング (投稿)</h4>
+                        <div id="post-ranking" class="ranking-list">
+                            <!-- JSで生成 -->
+                        </div>
+                    </div>
+                    <div class="ranking-column">
+                        <h4>徳トークン獲得ランキング (ユーザー)</h4>
+                        <div id="user-ranking" class="ranking-list">
+                            <!-- JSで生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- $GO タンク（透明性セクション） -->
+        <section id="tank-section">
+            <div class="container">
+                <h3>$GO タンク（徳の備蓄）</h3>
+                <p class="section-desc">お布施として頂いた業と、祝福への報酬はここで一括管理され、常に公開されています。</p>
+                <div class="tank-visualization">
+                    <div class="tank-outer">
+                        <div id="tank-stack" class="tank-stack">
+                            <!-- JSで複数の御布施袋を生成して重ねます -->
+                        </div>
+                    </div>
+                    <div class="tank-info">
+                        <div class="info-item">
+                            <span class="label">現在の備蓄（お布施の山）</span>
+                            <span class="value" id="tank-total">1,240,500 $GO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">本日の流入（新しい袋）</span>
+                            <span class="value plus">+12,400 $GO</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">本日の流出（祝福への還元）</span>
+                            <span class="value minus">-8,200 $GO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 入力エリア（隠し） -->
+        <section id="form-container" class="hidden">
+            <button class="btn-close">戻る</button>
+            <div class="ritual-stage">
+                <div id="ritual-bg" class="ritual-bg"></div>
+                <div class="input-card glass">
+                    <h3 id="form-title"></h3>
+                    <textarea id="karma-input" placeholder="ここにあなたの業を記してください..."></textarea>
+                    <div class="btn-group">
+                        <button id="submit-ritual" class="btn-main"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 結果表示（隠し） -->
+        <section id="result-container" class="hidden">
+            <div class="result-card glass">
+                <div id="result-icon"></div>
+                <p id="ai-message"></p>
+                <div class="nft-hash">
+                    <span>Transaction Hash:</span>
+                    <code id="tx-hash">0x...</code>
+                </div>
+                <div class="action-footer">
+                    <button id="share-btn" class="btn-share">お焚き上げをシェアする</button>
+                    <button id="restart-btn" class="btn-secondary">次の一歩へ (GO)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- エフェクト用オーバーレイ -->
+        <div id="overlay-fx" class="overlay"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
